@@ -1,12 +1,13 @@
+package homework.h04;
+
 import java.util.ArrayList;
 import java.util.List;
 
-public class Solution7 {
-
-    // Практичне завдання з Java №1 (LeetCode 412. Fizz Buzz)
+// Практичне завдання з Java #4 (LeetCode 412. Fizz Buzz)
+public class Solution1 {
     public List<String> fizzBuzz(int n) {
-        List<String> result = new ArrayList<>();
-        
+        List<String> result = new ArrayList<>(n);
+
         for (int i = 1; i <= n; i++) {
             if (i % 3 == 0 && i % 5 == 0) {
                 result.add("FizzBuzz");
@@ -18,6 +19,7 @@ public class Solution7 {
                 result.add(String.valueOf(i));
             }
         }
-        
+
         return result;
     }
+}
