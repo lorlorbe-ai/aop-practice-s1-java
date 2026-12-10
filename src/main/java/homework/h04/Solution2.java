@@ -1,12 +1,23 @@
-import java.util.Arrays;
+package homework.h04;
 
-public class Solution8 {
+// Практичне завдання з Java #4 (LeetCode 977. Squares of a Sorted Array)
+public class Solution2 {
     public int[] sortedSquares(int[] nums) {
-        int[] result = new int[nums.length];
-        for (int i = 0; i < nums.length; i++) {
-            result[i] = nums[i] * nums[i];
+        int n = nums.length;
+        int[] result = new int[n];
+        int left = 0;
+        int right = n - 1;
+
+        for (int i = n - 1; i >= 0; i--) {
+            if (Math.abs(nums[left]) > Math.abs(nums[right])) {
+                result[i] = nums[left] * nums[left];
+                left++;
+            } else {
+                result[i] = nums[right] * nums[right];
+                right--;
+            }
         }
-        Arrays.sort(result);
+
         return result;
     }
 }
